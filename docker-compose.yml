@@ -1,0 +1,24 @@
+services:
+  vnf-firewall:
+    build: ./vnf-firewall
+    ports:
+      - "5001:5001"
+
+  vnf-traffic:
+    build: ./vnf-traffic
+    ports:
+      - "5000:5000"
+
+  vnf-qos:
+    build: ./vnf-qos
+    ports:
+      - "5002:5002"
+
+  controller:
+    build: ./controller
+    ports:
+      - "6000:6000"
+    depends_on:
+      - vnf-firewall
+      - vnf-traffic
+      - vnf-qos
